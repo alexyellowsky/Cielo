@@ -23,8 +23,8 @@
   --pale:#EDF0F9;
   --line:#DDE1ED;
   --blue:#2E54FC;
-  --blue-soft:#6C8BF2;
-  --slate:#4A5FB2;
+  --blue-soft:#3D6EF0;
+  --slate:#24419F;
   --navy:#112062;
   --orange:#8B93B8;
   --head:"Figtree","Helvetica Neue",Arial,sans-serif;
@@ -56,8 +56,9 @@ section[id]{scroll-margin-top:90px}
 .btn:hover .arr{transform:translateX(3px)}
 .btn.white{background:#fff;color:var(--slate);box-shadow:0 10px 30px -12px rgba(20,24,58,.35)}
 .btn.slate{background:var(--slate);color:#fff;box-shadow:0 10px 30px -12px rgba(74,95,178,.8)}
-.btn.slate:hover{background:#3F53A3}
-.btn.black{background:#000;color:#fff}
+.btn.slate:hover{background:#1C3585}
+.btn.black{background:var(--navy);color:#fff}
+.btn.black:hover{background:#0B1648}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.ghost:hover{background:var(--pale)}
 .btn.small{padding:13px 20px;font-size:15px}
@@ -66,13 +67,13 @@ section[id]{scroll-margin-top:90px}
 html.js .rv:not(.in){opacity:0;transform:translateY(22px)}
 
 /* pointer glow */
-#glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:45;background:radial-gradient(circle,rgba(46,84,252,.16),rgba(46,84,252,0) 62%);mix-blend-mode:multiply;opacity:0;transition:opacity .5s;will-change:transform}
+#glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:45;background:radial-gradient(circle,rgba(29,78,216,.16),rgba(29,78,216,0) 62%);mix-blend-mode:multiply;opacity:0;transition:opacity .5s;will-change:transform}
 #glow.on{opacity:1}
 .spotlit{position:relative;isolation:isolate}
-.spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;transition:opacity .45s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--spot,rgba(46,84,252,.16)),transparent 62%)}
+.spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;transition:opacity .45s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--spot,rgba(29,78,216,.16)),transparent 62%)}
 .spotlit:hover .spot{opacity:1}
 .spotlit>*:not(.spot):not(.df){position:relative;z-index:1}
-.navy.spotlit{--spot:rgba(108,139,242,.32)}
+.navy.spotlit{--spot:rgba(37,99,235,.32)}
 @media (hover:none),(prefers-reduced-motion:reduce){#glow,.spot{display:none}}
 
 /* dot field */
@@ -90,11 +91,11 @@ html.js .rv:not(.in){opacity:0;transform:translateY(22px)}
 .nav .btn{margin-left:28px}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:170px 0 0;background:linear-gradient(180deg,rgba(108,139,242,0) 0%,rgba(46,84,252,.18) 45%,rgba(46,84,252,.42) 100%)}
+.hero{position:relative;overflow:hidden;padding:170px 0 0;background:linear-gradient(180deg,rgba(17,32,98,0) 55%,rgba(17,32,98,.16) 100%),linear-gradient(180deg,rgba(37,99,235,0) 0%,rgba(29,78,216,.17) 45%,rgba(29,78,216,.38) 100%)}
 .hero::before{content:"";position:absolute;width:900px;height:900px;right:-240px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 65%);pointer-events:none}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);pointer-events:none;z-index:1}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0;align-items:start}
-.hero h1{font-size:clamp(50px,6.4vw,108px);font-weight:900;line-height:.92;letter-spacing:-.035em;color:#000}
+.hero h1{font-size:clamp(50px,6.4vw,108px);font-weight:900;line-height:.86;letter-spacing:-.035em;color:var(--navy)}
 .hero h1 span{display:block}
 .hero .sub{margin-top:34px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;font-weight:600;letter-spacing:-.01em;color:#0C0C0C;max-width:30ch}
 .hero .ctas{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}
@@ -191,14 +192,14 @@ html.js .rv:not(.in){opacity:0;transform:translateY(22px)}
 @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
 /* problem */
-.problem{position:relative;overflow:hidden;padding:70px 0 120px;text-align:center;background:linear-gradient(180deg,#fff 0%,rgba(46,84,252,.07) 55%,#fff 100%)}
+.problem{position:relative;overflow:hidden;padding:70px 0 120px;text-align:center;background:linear-gradient(180deg,#fff 0%,rgba(29,78,216,.07) 55%,#fff 100%)}
 .problem>.wrap{position:relative}
 .problem .h2{max-width:20ch;margin:0 auto}
 .problem .lead{margin:22px auto 0;max-width:76ch;text-wrap:balance}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px;text-align:left}
 .pcard{border-radius:26px;padding:34px 36px 38px;background:var(--pale);display:grid;gap:12px;align-content:start;transition:transform .3s ease}
 .pcard:hover{transform:translateY(-4px)}
-.pcard.hot{background:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(180deg,rgba(108,139,242,.1),rgba(46,84,252,.42))}
+.pcard.hot{background:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(180deg,rgba(37,99,235,.1),rgba(29,78,216,.42))}
 .pcard .no{font-family:var(--serif);font-style:italic;font-size:28px;line-height:1;color:var(--orange);margin-bottom:26px}
 .pcard h3{font-family:var(--body);font-weight:500;font-size:22px;line-height:1.35;letter-spacing:-.01em}
 .pcard p{color:var(--body-c);font-size:16px;line-height:1.62}
@@ -213,7 +214,7 @@ html.js .rv:not(.in){opacity:0;transform:translateY(22px)}
 .line .fill{height:calc(var(--prog)*(100% - 70px));background:var(--blue);transition:height .2s linear}
 .stop{position:relative;padding-bottom:54px}
 .stop:last-child{padding-bottom:0}
-.stop::before{content:"";position:absolute;left:-60px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--blue);border:2px solid var(--blue);box-shadow:0 0 0 7px rgba(46,84,252,.14);transition:all .35s ease}
+.stop::before{content:"";position:absolute;left:-60px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--blue);border:2px solid var(--blue);box-shadow:0 0 0 7px rgba(29,78,216,.14);transition:all .35s ease}
 html.js .stop:not(.on)::before{background:#fff;border-color:#C6CCE0;box-shadow:none}
 .stop .n{font-family:var(--head);font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;color:var(--ink);font-weight:600;display:flex;gap:14px;align-items:baseline;margin:0 0 8px;line-height:1.15}
 .stop .n b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;letter-spacing:0;color:var(--orange);text-transform:none}
@@ -224,8 +225,8 @@ html.js .stop:not(.on) .n,html.js .stop:not(.on) p{opacity:.4}
 /* calculator */
 .savings{padding:20px 0 100px}
 .navy{position:relative;overflow:hidden;border-radius:31px;background:var(--navy);color:#fff;padding:60px 52px;display:grid;grid-template-columns:.68fr 1.32fr;gap:48px;align-items:start}
-.navy::before{content:"";position:absolute;width:820px;height:820px;left:-300px;bottom:-460px;border-radius:50%;background:radial-gradient(circle,rgba(46,84,252,.55),rgba(46,84,252,0) 65%);pointer-events:none}
-.navy::after{content:"";position:absolute;width:600px;height:600px;right:-200px;top:-320px;border-radius:50%;background:radial-gradient(circle,rgba(108,139,242,.35),rgba(108,139,242,0) 65%);pointer-events:none}
+.navy::before{content:"";position:absolute;width:820px;height:820px;left:-300px;bottom:-460px;border-radius:50%;background:radial-gradient(circle,rgba(29,78,216,.55),rgba(29,78,216,0) 65%);pointer-events:none}
+.navy::after{content:"";position:absolute;width:600px;height:600px;right:-200px;top:-320px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.35),rgba(37,99,235,0) 65%);pointer-events:none}
 .navy>*:not(.spot):not(.df){position:relative;z-index:1}
 .navy .eyebrow{color:#9AA8DC}
 .navy h2{color:#fff;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32px,3.3vw,44px);line-height:1.15;margin-top:14px}
@@ -292,7 +293,7 @@ details.more .inner{padding:18px 0 6px;display:grid;gap:20px}
 .dots i{aspect-ratio:1;border-radius:50%;background:var(--pale);transition:background .35s}
 .dots i.s{background:var(--ink)}
 .dots i.r{background:var(--orange)}
-.dots i.g{background:var(--blue);box-shadow:0 0 0 2px rgba(46,84,252,.18)}
+.dots i.g{background:var(--blue);box-shadow:0 0 0 2px rgba(29,78,216,.18)}
 .cap2{font-size:13px;color:var(--body-c)}
 .legend{display:grid;gap:7px;font-size:14px;margin:0}
 .legend div{display:flex;justify-content:space-between;gap:12px}
@@ -326,7 +327,7 @@ details.more .inner{padding:18px 0 6px;display:grid;gap:20px}
 .bx:hover{transform:translateY(-5px);box-shadow:0 40px 60px -40px rgba(20,24,58,.45)}
 .bx h3{font-family:var(--body);font-size:20px;font-weight:500;padding:12px 18px 0;letter-spacing:-.01em}
 .bx p{color:var(--body-c);font-size:15.5px;padding:0 18px}
-.viz{height:184px;border-radius:18px;display:grid;place-items:center;padding:22px;overflow:hidden;background:radial-gradient(rgba(255,255,255,.4) 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(180deg,rgba(108,139,242,.18),rgba(46,84,252,.6))}
+.viz{height:184px;border-radius:18px;display:grid;place-items:center;padding:22px;overflow:hidden;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(160deg,#1E3BA6 0%,#112062 100%)}
 .chip{background:#fff;border-radius:12px;box-shadow:0 10px 24px -12px rgba(20,24,58,.45);font-size:13px}
 .v-roster{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:min(300px,100%);padding:14px}
 .v-roster i{height:22px;border-radius:6px;background:var(--pale)}
@@ -348,9 +349,9 @@ html.js .bx:not(.in) .v-bars i{width:0!important}
 .v-log i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
 .v-log em{font-style:normal;color:var(--body-c);font-variant-numeric:tabular-nums}
 .v-play{display:flex;gap:16px;align-items:center;padding:14px 18px}
-.v-play>i{width:52px;height:52px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none;box-shadow:0 0 0 0 rgba(46,84,252,.5);animation:ring 2.4s ease-out infinite}
+.v-play>i{width:52px;height:52px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none;box-shadow:0 0 0 0 rgba(29,78,216,.5);animation:ring 2.4s ease-out infinite}
 .v-play>i::after{content:"";border-left:14px solid #fff;border-block:9px solid transparent;margin-left:4px}
-@keyframes ring{to{box-shadow:0 0 0 16px rgba(46,84,252,0)}}
+@keyframes ring{to{box-shadow:0 0 0 16px rgba(29,78,216,0)}}
 .v-play div{display:grid;gap:7px;font-size:12.5px}
 .v-play span{display:flex;gap:8px;align-items:center}
 .v-play .tick{width:16px;height:16px}
@@ -368,9 +369,9 @@ html.js .bx:not(.in) .v-bars i{width:0!important}
 
 /* contact */
 .contact{padding:0 0 100px}
-.cblock{border-radius:31px;padding:80px 64px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(108,139,242,0) 0%,rgba(46,84,252,.14) 50%,rgba(46,84,252,.36) 100%)}
+.cblock{border-radius:31px;padding:80px 64px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(17,32,98,0) 50%,rgba(17,32,98,.18) 100%),linear-gradient(180deg,rgba(37,99,235,0) 0%,rgba(29,78,216,.14) 50%,rgba(29,78,216,.36) 100%)}
 .cblock .txt,.cblock .form{position:relative;z-index:1}
-.cblock h2{font-size:clamp(40px,5vw,72px);font-weight:900;line-height:.98;letter-spacing:-.035em;color:#000;margin-top:16px}
+.cblock h2{font-size:clamp(40px,5vw,72px);font-weight:900;line-height:.98;letter-spacing:-.035em;color:var(--navy);margin-top:16px}
 .cblock .txt>p{margin-top:20px;font-size:18px;font-weight:500;color:#0C0C0C;max-width:30ch}
 .cblock ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-weight:500}
 .cblock li{display:flex;gap:12px;align-items:center}
@@ -394,15 +395,15 @@ footer i{font-family:var(--serif)}
 .crow{display:grid;grid-template-columns:.62fr 1fr 1.15fr;align-items:stretch;border-top:1px solid var(--line);transition:background .25s}
 .crow>*{padding:22px 30px;display:flex;align-items:center}
 .crow:not(.chd):hover{background:#FAFBFE}
-.crow:not(.chd):hover .yes{background:rgba(46,84,252,.11)}
+.crow:not(.chd):hover .yes{background:rgba(29,78,216,.11)}
 .crow.chd{border-top:0;background:var(--navy);font-family:var(--head);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9AA8DC}
 .crow.chd>*{padding:16px 30px}
 .crow.chd>*:last-child{background:var(--blue);color:#fff}
 .crow b{font-family:var(--head);font-weight:600;font-size:19px;letter-spacing:-.01em}
 .crow span{gap:14px;font-size:15.5px;line-height:1.45}
 .crow .no-{color:#8B91A8}
-.crow .yes{font-weight:600;color:var(--ink);font-size:16.5px;background:rgba(46,84,252,.06);transition:background .25s}
-.crow .yes .tick{width:26px;height:26px;box-shadow:0 0 0 5px rgba(46,84,252,.14)}
+.crow .yes{font-weight:600;color:var(--ink);font-size:16.5px;background:rgba(29,78,216,.06);transition:background .25s}
+.crow .yes .tick{width:26px;height:26px;box-shadow:0 0 0 5px rgba(29,78,216,.14)}
 .tick{width:22px;height:22px;border-radius:50%;background:var(--blue);flex:none;display:inline-grid;place-items:center}
 .tick::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 .x{width:22px;height:22px;border-radius:50%;background:#FDE8E6;flex:none;position:relative}
@@ -423,12 +424,12 @@ footer i{font-family:var(--serif)}
 #rPlay{font-size:11px;letter-spacing:-1px}
 .rline{position:relative;height:112px;margin:16px 30px 0}
 .rtrack{position:absolute;left:0;right:0;top:44px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#DDE1ED 0 10px,#EEF0F6 10px 14px)}
-.rtrack b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#6C8BF2,#2E54FC);transition:width .9s cubic-bezier(.3,.7,.2,1)}
+.rtrack b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#3D6EF0,#2E54FC);transition:width .9s cubic-bezier(.3,.7,.2,1)}
 .rstn{position:absolute;top:33px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:3px solid #C6CCE0;cursor:pointer;padding:0;transition:all .45s;z-index:2}
 .rstn:hover{border-color:var(--blue);transform:scale(1.1)}
 .rstn.past{border-color:var(--blue);background:var(--blue)}
-.rstn.cur{border-color:var(--blue);background:#fff;box-shadow:0 0 0 7px rgba(46,84,252,.16);animation:rp 2s ease-out infinite}
-@keyframes rp{0%{box-shadow:0 0 0 0 rgba(46,84,252,.35)}100%{box-shadow:0 0 0 14px rgba(46,84,252,0)}}
+.rstn.cur{border-color:var(--blue);background:#fff;box-shadow:0 0 0 7px rgba(29,78,216,.16);animation:rp 2s ease-out infinite}
+@keyframes rp{0%{box-shadow:0 0 0 0 rgba(29,78,216,.35)}100%{box-shadow:0 0 0 14px rgba(29,78,216,0)}}
 .rstn span{position:absolute;top:38px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 13.5px var(--body);color:var(--body-c);transition:color .3s}
 .rstn.cur span{color:var(--ink);font-weight:600}
 .rtrain{position:absolute;top:12px;width:48px;height:20px;margin-left:-24px;border-radius:10px 12px 4px 4px;background:var(--navy);transition:left .9s cubic-bezier(.3,.7,.2,1);z-index:3;box-shadow:0 8px 16px -8px rgba(17,32,98,.6)}
@@ -442,7 +443,7 @@ footer i{font-family:var(--serif)}
 .rc p.swap{opacity:0;transform:translateY(8px)}
 .rc-a{background:var(--pale);color:#7A809A}
 .rc-a small{color:#8B91A8}
-.rc-b{background:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(180deg,rgba(108,139,242,.1),rgba(46,84,252,.42));color:var(--ink)}
+.rc-b{background:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(180deg,rgba(37,99,235,.1),rgba(29,78,216,.42));color:var(--ink)}
 .rc-b small{color:var(--navy)}
 .rc-b p{font-weight:600}
 .rtimer{position:absolute;left:26px;right:26px;bottom:14px;height:3px;border-radius:2px;background:rgba(17,32,98,.1);overflow:hidden}
@@ -486,16 +487,16 @@ footer i{font-family:var(--serif)}
 .vkey .x::before,.vkey .x::after{left:5px;top:9px}
 .vmap{position:relative;max-width:820px;margin:40px auto 0}
 .vline{position:absolute;left:50%;top:14px;bottom:14px;width:2px;margin-left:-1px;background:linear-gradient(180deg,rgba(198,204,224,0),#D3D8E8 6%,#D3D8E8 94%,rgba(198,204,224,0))}
-.vline>b{position:absolute;left:-1px;right:-1px;top:0;height:var(--vp,0%);border-radius:2px;background:linear-gradient(180deg,rgba(108,139,242,0),#6C8BF2 20%,#2E54FC);box-shadow:0 0 14px rgba(46,84,252,.45)}
-.vlight{position:absolute;left:50%;top:var(--vp,0%);width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #2E54FC,0 0 18px 6px rgba(46,84,252,.45);z-index:3}
-.vlight::after{content:"";position:absolute;left:50%;bottom:12px;width:2px;height:50px;margin-left:-1px;background:linear-gradient(180deg,rgba(46,84,252,0),rgba(46,84,252,.6));filter:blur(.4px)}
+.vline>b{position:absolute;left:-1px;right:-1px;top:0;height:var(--vp,0%);border-radius:2px;background:linear-gradient(180deg,rgba(37,99,235,0),#3D6EF0 20%,#2E54FC);box-shadow:0 0 14px rgba(29,78,216,.45)}
+.vlight{position:absolute;left:50%;top:var(--vp,0%);width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #2E54FC,0 0 18px 6px rgba(29,78,216,.45);z-index:3}
+.vlight::after{content:"";position:absolute;left:50%;bottom:12px;width:2px;height:50px;margin-left:-1px;background:linear-gradient(180deg,rgba(29,78,216,0),rgba(29,78,216,.6));filter:blur(.4px)}
 .vlist{list-style:none;margin:0;padding:0;display:grid;gap:28px}
 .vst{position:relative;display:grid;grid-template-columns:1fr 56px 1fr;align-items:center}
 @media (min-width:761px){.vlist{gap:0}.vst+.vst{margin-top:-56px}.vst{align-items:start}.vst .vdot{margin-top:24px}.vlist .vst .vnum{margin:12px 20px 0 0;font-size:30px;z-index:2;justify-self:end;padding:0;pointer-events:none}.vlist .vst.l .vnum{grid-column:3;justify-self:end}.vlist .vst.r .vnum{grid-column:1;justify-self:end}}
 .vdot{grid-column:2;grid-row:1;justify-self:center;width:14px;height:14px;border-radius:50%;border:2px solid #C6CCE0;background:#fff;padding:0;cursor:pointer;z-index:2;transition:all .5s cubic-bezier(.3,.7,.2,1)}
 .vdot::before{content:"";position:absolute;inset:-14px;border-radius:50%}
 .vdot{position:relative}
-.vst.on .vdot{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 6px rgba(46,84,252,.12)}
+.vst.on .vdot{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 6px rgba(29,78,216,.12)}
 .vnum{grid-row:1;font-family:var(--serif);font-style:italic;font-size:clamp(36px,3.6vw,48px);line-height:1;color:#E3E6F1;transition:color .6s;letter-spacing:-.02em}
 .vst.on .vnum{color:var(--orange)}
 .vcard{grid-row:1;background:#fff;border-radius:18px;padding:16px 18px 15px;box-shadow:0 0 0 1px var(--line),0 30px 50px -34px rgba(20,24,58,.35);display:grid;gap:9px;transition:opacity .6s ease,transform .6s cubic-bezier(.3,.7,.2,1)}
@@ -510,7 +511,7 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
 .vno{display:flex;gap:10px;align-items:center;font-size:13.5px;color:#7A809A;padding-bottom:9px;border-bottom:1px dashed var(--line)}
 .vno .x{flex:none;width:20px;height:20px}
 .vno .x::before,.vno .x::after{left:5px;top:9px}
-.vyes{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:600;color:var(--ink);padding:10px 13px;margin:0 -6px;border-radius:12px;background:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(180deg,rgba(108,139,242,.1),rgba(46,84,252,.34))}
+.vyes{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:600;color:var(--ink);padding:10px 13px;margin:0 -6px;border-radius:12px;background:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(180deg,rgba(17,32,98,0) 30%,rgba(17,32,98,.16) 100%),linear-gradient(180deg,rgba(37,99,235,.1),rgba(29,78,216,.34))}
 .vyes .tick{flex:none}
 
 /* security strip */
@@ -574,7 +575,7 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
 .ntop p:not(.eyebrow){color:#C9CEE0;font-size:16.5px;line-height:1.6}
 .card{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
 .cl{padding:22px 28px 22px}
-.cr{padding:26px 30px 24px;background:radial-gradient(rgba(46,84,252,.12) 1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(180deg,#F5F7FD,#EAEEFB);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.cr{padding:26px 30px 24px;background:radial-gradient(rgba(29,78,216,.12) 1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(180deg,#F5F7FD,#EAEEFB);border-left:1px solid var(--line);display:flex;flex-direction:column}
 .tabs{display:flex;gap:4px;background:var(--pale);border-radius:12px;padding:4px;margin-bottom:18px}
 .tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 8px;font:500 13.5px var(--body);color:var(--body-c);cursor:pointer;transition:background .2s,color .2s}
 .tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(20,24,58,.25)}
@@ -607,7 +608,7 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
 /* why visuals */
 .v-trend{width:min(300px,100%);padding:14px 16px 12px;display:grid;gap:6px}
 .v-trend svg{width:100%;height:80px;overflow:visible}
-.v-trend .ar{fill:rgba(46,84,252,.12)}
+.v-trend .ar{fill:rgba(29,78,216,.12)}
 .v-trend .ln{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round}
 .v-trend circle{fill:var(--blue)}
 .v-trend span{font-size:12px;color:var(--body-c)}
@@ -667,6 +668,157 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
   html.js .rv:not(.in){opacity:1;transform:none}
   html.js .bx:not(.in) .v-bars i{width:auto}
 }
+
+/* ---- calculator preview ---- */
+.ntop{grid-template-columns:1fr!important;gap:0!important}
+.navy h2{line-height:1.04!important}
+.nsub{color:#C9CEE0;font-size:16px;margin-top:14px}
+#calc{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+#calc>*{min-width:0}
+#calc .cl{padding:30px 38px 32px}
+#calc .cr{padding:34px 34px 32px;justify-content:center}
+#calc .tabs{margin-bottom:24px}
+#calc .tabs button{font-size:13px;padding:8px 8px}
+#calc .pane{gap:0}
+#calc .grp{display:grid;gap:14px;padding:18px 0;border-top:1px solid var(--pale)}
+#calc .grp:first-child{padding-top:0;border-top:0}
+#calc .grp.box{border:0;background:#F8F9FD;border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:inset 0 0 0 1px #EEF0F7}
+#calc .gh{font-family:var(--head);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8C93AE}
+#calc .grade{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;padding:0;border:0}
+#calc .grade label{font-size:13.5px;font-weight:500}
+#calc .sel select{font-size:13.5px;padding:7px 34px 7px 12px;border-radius:9px}
+#calc .sel::after{right:13px;width:6px;height:6px}
+#calc .g2{gap:14px 26px}
+#calc .sl{gap:5px}
+#calc .sl .top{font-size:13.5px}
+#calc .sl small{font-size:11.5px}
+#calc .hint{font-size:12px;margin-top:-2px}
+#calc .f{gap:8px}
+#calc .f label,#calc .f .lab,#calc .row .lab{font-size:13.5px;font-weight:500}
+#calc .f small{font-size:11.5px}
+#calc .inp{height:40px;background:#fff}
+#calc .inp input{font-size:14px}
+#calc .seg button{font-size:12px;padding:6px 11px}
+#calc .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#calc .seg.one{flex-wrap:nowrap;gap:5px}
+#calc .seg.one button{white-space:nowrap;padding:6px 10px}
+#calc .back{margin-top:6px;font-size:13px}
+#calc .cr .eyebrow{font-size:11.5px}
+#calc .cr .big{font-size:clamp(34px,3.3vw,46px);margin-top:10px}
+#calc .back2{margin-top:20px;padding:14px 16px}
+#calc .back2 b{font-size:28px}
+#calc .back2 span{font-size:13.5px}
+#calc .back2 em{font-size:12px}
+#calc .cr .earn{margin-top:18px;background:transparent;padding:0;font-size:12.5px;line-height:1.6;color:var(--body-c)}
+#calc .cr .earn b{font-weight:600;color:var(--ink)}
+#calc .cr .earn button{font-size:12.5px}
+@media (max-width:900px){#calc{grid-template-columns:minmax(0,1fr)}#calc .cl{padding:24px 22px}#calc .cr{padding:26px 22px}}
+@media (max-width:560px){#calc .tabs button{font-size:12px;padding:7px 4px;min-width:0;white-space:normal;line-height:1.25}#calc .cl{padding-top:20px}#calc .row{flex-direction:column;align-items:flex-start}#calc .seg.one{flex-wrap:wrap}}
+
+/* preview round 2 */
+#calc .sl .top{white-space:nowrap;font-size:13px}
+#calc .sl .top label{overflow:hidden;text-overflow:ellipsis}
+#calc .cr{justify-content:flex-start;align-items:stretch;text-align:center;padding:52px 34px 36px}
+#calc .cr .eyebrow{font-size:12.5px;letter-spacing:.14em;text-wrap:balance}
+#calc .cr .big{font-size:clamp(44px,4.4vw,62px);margin-top:12px}
+#calc .back2{display:grid;grid-template-columns:1fr;justify-items:center;gap:2px;text-align:center;margin:26px auto 0;padding:18px 22px;max-width:320px;width:100%}
+#calc .back2 b{grid-row:auto;font-size:24px;line-height:1.1}
+#calc .back2 span{font-size:13.5px;margin-top:4px}
+#calc .back2 em{font-size:12px}
+#calc .cr .earn{margin:20px auto 0;max-width:36ch;font-size:12px;font-style:italic;line-height:1.55;text-align:center}
+#calc .cr .earn button{font-size:12px;font-style:italic}
+/* breakdown */
+#calc #paneBreak{gap:24px}
+#paneBreak #bdLive{gap:16px!important}
+#calc .dots{gap:4px;max-width:440px}
+#calc .cap2{font-size:12.5px;line-height:1.55}
+#calc .legend{gap:10px;font-size:13px}
+#calc .legend dt i{width:9px;height:9px}
+#calc .teams{gap:12px}
+#calc .teams div{padding:14px 16px}
+#calc .teams span{font-size:10.5px}
+#calc .teams b{font-size:17px;margin-top:4px}
+#calc .teams em{font-size:12px;line-height:1.45}
+#calc .how{font-size:11.5px;font-style:italic;line-height:1.45;color:var(--body-c);padding-top:16px;border-top:1px solid var(--pale)}
+#calc .how b{font-style:normal;font-weight:600;color:var(--ink)}
+
+.hero .hcta{background:var(--navy);padding:11px 18px;font-size:14px}
+.hero .hcta:hover{background:#0B1648}
+
+/* hero headline bigger */
+.hero .wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important}
+.hero h1{font-size:clamp(54px,7.3vw,124px)!important;line-height:.86}
+.shot{margin-left:24px!important}
+/* how it works, smaller */
+.bento{max-width:min(860px,80%);margin-left:auto;margin-right:auto;gap:20px}
+#why .wrap>.rv:first-child{max-width:min(860px,80%);margin-left:auto;margin-right:auto}
+.bx{border-radius:22px;padding:10px 10px 22px;gap:8px}
+.bx .viz{height:148px;border-radius:15px;padding:16px}
+.bx h3{font-size:17.5px;padding:10px 14px 0}
+.bx p{font-size:14px;line-height:1.55;padding:0 14px}
+.bento .bx:nth-child(-n+3) p{min-height:4.65em}
+.bento .bx:nth-child(n+4) p{min-height:4.65em}
+.bento{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.bx .viz>*{transform:scale(.8);flex:none}
+.bx .viz *{white-space:nowrap}
+.bx .viz{overflow:hidden}
+.bento .bx{grid-column:auto!important}
+.bx .v-list{gap:5px}
+.bx .v-list .chip{padding:7px 12px}
+.bx .viz{height:142px}
+
+/* why we built cards: highlight follows hover */
+.pcard{isolation:isolate}
+.pcard.hot{background:var(--pale)}
+.pcard::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease;background:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(180deg,rgba(17,32,98,0) 35%,rgba(17,32,98,.2) 100%),linear-gradient(180deg,rgba(37,99,235,.1),rgba(29,78,216,.38))}
+.pcard.hot::before,.pcard:hover::before{opacity:1}
+.cards3:hover .pcard.hot:not(:hover)::before{opacity:0}
+.ch2{margin-top:14px;max-width:30ch;margin-inline:auto}
+.vtitle{font-family:var(--head);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--slate);margin:20px 0 0}
+
+/* horizontal colleague journey */
+.hj{position:relative;max-width:1040px;margin:52px auto 0;--hp:0}
+.hjline{position:absolute;left:10%;right:10%;top:7px;height:2px;background:#DDE1ED;border-radius:2px}
+.hjline>b{position:absolute;left:0;top:0;bottom:0;width:calc(var(--hp)*100%);border-radius:2px;background:var(--navy)}
+.hjlight{position:absolute;top:50%;left:calc(var(--hp)*100%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--blue),0 0 16px 6px rgba(29,78,216,.35);z-index:3;opacity:0;transition:opacity .4s}
+.hj.run .hjlight{opacity:1}
+.hj.done .hjlight{opacity:0}
+.hjlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto auto 1fr;column-gap:16px}
+.hjs{display:grid;grid-row:span 5;grid-template-rows:subgrid;justify-items:center;text-align:center}
+.hjdot{position:relative;z-index:2;width:16px;height:16px;border-radius:50%;border:2px solid #C6CCE0;background:#fff;padding:0;cursor:pointer;transition:all .45s cubic-bezier(.3,.7,.2,1)}
+.hjdot::before{content:"";position:absolute;inset:-12px;border-radius:50%}
+.hjs.past .hjdot{border-color:var(--blue);background:var(--blue)}
+.hjs.on .hjdot{border-color:var(--blue);background:var(--blue)}
+.hjs.cur .hjdot{box-shadow:0 0 0 6px rgba(29,78,216,.12)}
+.hjnum{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1;color:#D5DAEA;margin-top:16px;transition:color .5s}
+.hjs.on .hjnum{color:var(--orange)}
+.hjname{font-family:var(--head);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:6px 0 14px;color:var(--ink);transition:opacity .5s}
+.hjno,.hjyes{width:100%;text-align:left;padding:16px 18px;display:grid;align-content:start;gap:6px;transition:opacity .55s ease,transform .55s cubic-bezier(.3,.7,.2,1)}
+.hjno{background:#fff;border-radius:16px 16px 0 0;box-shadow:0 0 0 1px var(--line)}
+.hjyes{border-radius:0 0 16px 16px;background:radial-gradient(rgba(255,255,255,.3) 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(180deg,rgba(17,32,98,0) 30%,rgba(17,32,98,.18) 100%),linear-gradient(180deg,rgba(37,99,235,.12),rgba(29,78,216,.36));box-shadow:0 0 0 1px rgba(29,78,216,.18),0 26px 40px -30px rgba(17,32,98,.5)}
+.hjlab{font-family:var(--head);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9AA0B8}
+.hjyes .hjlab{color:var(--navy)}
+.hjno p{font-size:13.5px;line-height:1.5;color:#6B7190;margin:0}
+.hjyes p{font-size:14.5px;line-height:1.45;font-weight:600;color:var(--ink);margin:0}
+html.js .hj:not(.nojs) .hjs:not(.on) .hjno,html.js .hj:not(.nojs) .hjs:not(.on) .hjyes{opacity:.25;transform:translateY(8px)}
+html.js .hjs:not(.on) .hjname{opacity:.45}
+@media (max-width:900px){
+  .hjline{left:15px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
+  .hjline>b{width:auto;right:0;height:calc(var(--hp)*100%)}
+  .hjlight{left:50%;top:calc(var(--hp)*100%)}
+  .hjlist{grid-template-columns:1fr;grid-template-rows:none;row-gap:26px}
+  .hjs{grid-row:auto;grid-template-rows:none;grid-template-columns:30px 1fr;justify-items:stretch;text-align:left;column-gap:14px}
+  .hjdot{grid-column:1;grid-row:1/4;margin-top:2px;justify-self:center}
+  .hjnum{display:none}
+  .hjname{grid-column:2;margin:0 0 10px}
+  .hjno,.hjyes{grid-column:2}
+}
+
+.hj .hjlight{opacity:1!important}
+.qa summary{padding:14px 2px;font-size:17.5px}
+.qa summary i{width:26px;height:26px}
+.qa summary i::before,.qa summary i::after{left:7px;right:7px;top:12px}
+.qa p{padding:0 2px 16px;font-size:15.5px}
 </style>
 </head>
 <body>
@@ -689,10 +841,9 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
   <div class="wrap">
     <div class="copy">
       <h1 class="up"><span>Attendance</span><span>management</span><span>made simple</span></h1>
-      <p class="sub up u1">Every step. One place. Consistent support for every colleague.</p>
+      <p class="sub up u1">Every step. One place.<br>Consistent support for every colleague.</p>
       <div class="ctas up u2">
-        <a class="btn white" href="#contact">Book a 20-minute demo</a>
-        <a class="btn slate" href="#savings">See what you could save</a>
+        <a class="btn black small hcta" href="#savings">See what you could save</a>
       </div>
       <p class="devices up u3"><i aria-hidden="true"></i>Works on desktop, tablet and mobile</p>
     </div>
@@ -750,61 +901,18 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
 <section class="colleagues" id="colleagues">
   <div class="wrap">
     <div class="coll-head rv">
-      <p class="eyebrow">The colleague experience with Cielo</p><h2 class="h2">Contact that is caring and consistent.</h2>
+      <p class="eyebrow">The colleague journey with Cielo</p>
+      <h2 class="h2 ch2">The colleague experiences contact that is caring and consistent.</h2>
       <p class="lead">When people feel supported, they are more likely to return safely and sooner.</p>
     </div>
-    <div class="vintro rv">
-      <p>What being off feels like for a colleague when their depot uses Cielo. Follow five key moments, from reporting sick to coming back.</p>
-      <div class="vkey" aria-hidden="true"><span><i class="x"></i>Shouldn't happen</span><span><span class="tick"></span>With Cielo</span></div>
-    </div>
-    <div class="vmap" id="vmap">
-      <div class="vline" aria-hidden="true"><b id="vFill"></b><span class="vlight" id="vTrain"></span></div>
-      <ol class="vlist">
-      <li class="vst l">
-        <button type="button" class="vdot" aria-label="Go to Reporting sick"></button>
-        <p class="vnum" aria-hidden="true">01</p>
-        <div class="vcard">
-          <h3 class="vname">Reporting sick</h3>
-          <p class="vno"><i class="x" aria-hidden="true"></i><span class="sr">Shouldn't happen: </span>Explaining the same thing to several people</p>
-          <p class="vyes"><span class="tick" aria-hidden="true"></span><span class="sr">With Cielo: </span>They tell us once, and the right people know</p>
-        </div>
-      </li>
-      <li class="vst r">
-        <button type="button" class="vdot" aria-label="Go to While off"></button>
-        <p class="vnum" aria-hidden="true">02</p>
-        <div class="vcard">
-          <h3 class="vname">While off</h3>
-          <p class="vno"><i class="x" aria-hidden="true"></i><span class="sr">Shouldn't happen: </span>Not knowing when, or if, someone will call</p>
-          <p class="vyes"><span class="tick" aria-hidden="true"></span><span class="sr">With Cielo: </span>A call when it's due, from someone who understands</p>
-        </div>
-      </li>
-      <li class="vst l">
-        <button type="button" class="vdot" aria-label="Go to Getting support"></button>
-        <p class="vnum" aria-hidden="true">03</p>
-        <div class="vcard">
-          <h3 class="vname">Getting support</h3>
-          <p class="vno"><i class="x" aria-hidden="true"></i><span class="sr">Shouldn't happen: </span>Waiting for a referral that never comes</p>
-          <p class="vyes"><span class="tick" aria-hidden="true"></span><span class="sr">With Cielo: </span>Occupational Health arranged at the right time</p>
-        </div>
-      </li>
-      <li class="vst r">
-        <button type="button" class="vdot" aria-label="Go to On restrictions"></button>
-        <p class="vnum" aria-hidden="true">04</p>
-        <div class="vcard">
-          <h3 class="vname">On restrictions</h3>
-          <p class="vno"><i class="x" aria-hidden="true"></i><span class="sr">Shouldn't happen: </span>Left on restricted duties with no one checking in</p>
-          <p class="vyes"><span class="tick" aria-hidden="true"></span><span class="sr">With Cielo: </span>Regular contact until they're safely back to full duties</p>
-        </div>
-      </li>
-      <li class="vst l">
-        <button type="button" class="vdot" aria-label="Go to Coming back"></button>
-        <p class="vnum" aria-hidden="true">05</p>
-        <div class="vcard">
-          <h3 class="vname">Coming back</h3>
-          <p class="vno"><i class="x" aria-hidden="true"></i><span class="sr">Shouldn't happen: </span>A late return to work interview, or none at all</p>
-          <p class="vyes"><span class="tick" aria-hidden="true"></span><span class="sr">With Cielo: </span>A meaningful conversation on day one, and a plan to return safely</p>
-        </div>
-      </li>
+    <div class="hj" id="hj">
+      <div class="hjline" aria-hidden="true"><b></b><span class="hjlight"></span></div>
+      <ol class="hjlist">
+        <li class="hjs"><button class="hjdot" type="button" aria-label="Moment 1: Reporting sick"></button><p class="hjnum" aria-hidden="true">01</p><h3 class="hjname">Reporting sick</h3><div class="hjno"><span class="hjlab">Without Cielo</span><p>Explaining the same thing to several people</p></div><div class="hjyes"><span class="hjlab">With Cielo</span><p>Tell the right people once</p></div></li>
+        <li class="hjs"><button class="hjdot" type="button" aria-label="Moment 2: While off"></button><p class="hjnum" aria-hidden="true">02</p><h3 class="hjname">While off</h3><div class="hjno"><span class="hjlab">Without Cielo</span><p>Not knowing when, or if, someone will call</p></div><div class="hjyes"><span class="hjlab">With Cielo</span><p>A call when it's due, from someone who understands</p></div></li>
+        <li class="hjs"><button class="hjdot" type="button" aria-label="Moment 3: Getting support"></button><p class="hjnum" aria-hidden="true">03</p><h3 class="hjname">Getting support</h3><div class="hjno"><span class="hjlab">Without Cielo</span><p>Waiting for a referral that never comes</p></div><div class="hjyes"><span class="hjlab">With Cielo</span><p>Occupational Health arranged at the right time</p></div></li>
+        <li class="hjs"><button class="hjdot" type="button" aria-label="Moment 4: On restrictions"></button><p class="hjnum" aria-hidden="true">04</p><h3 class="hjname">On restrictions</h3><div class="hjno"><span class="hjlab">Without Cielo</span><p>Left on restricted duties with no one checking in</p></div><div class="hjyes"><span class="hjlab">With Cielo</span><p>Regular contact until they're safely back to full duties</p></div></li>
+        <li class="hjs"><button class="hjdot" type="button" aria-label="Moment 5: Coming back"></button><p class="hjnum" aria-hidden="true">05</p><h3 class="hjname">Coming back</h3><div class="hjno"><span class="hjlab">Without Cielo</span><p>A late return to work interview, or none at all</p></div><div class="hjyes"><span class="hjlab">With Cielo</span><p>A meaningful conversation on day one, and a plan to return safely</p></div></li>
       </ol>
     </div>
   </div>
@@ -814,8 +922,7 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
   <div class="wrap">
     <div class="navy spotlit" data-dots="light">
       <div class="ntop rv">
-        <div><p class="eyebrow">Savings calculator</p><h2>See what absence is really costing you.</h2></div>
-        <p>Built around how rail covers sickness: rostered shifts, rest day working and restrictions. Figures are estimates based on what you enter.</p>
+        <div><p class="eyebrow">Savings calculator</p><h2>See what absence is really costing you.</h2><p class="nsub">Figures are estimates based on what you enter.</p></div>
       </div>
 
       <div class="card rv" id="calc">
@@ -827,43 +934,59 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
           </div>
 
           <div class="pane" id="paneBasic" role="tabpanel" aria-labelledby="tabBasic">
-            <div class="grade">
-              <label for="role">Grade</label>
-              <div class="sel"><select id="role"><option value="drivers">Train drivers</option><option value="guards">Guards and train managers</option><option value="fleet">Fleet technicians</option><option value="station">Station and dispatch staff</option><option value="other">Another grade</option></select></div>
+            <div class="grp">
+              <p class="gh">Your team</p>
+              <div class="grade">
+                <label for="role">Role</label>
+                <div class="sel"><select id="role"><option value="drivers">Train drivers</option><option value="guards">Guards and train managers</option><option value="fleet">Fleet technicians</option><option value="station">Station and dispatch staff</option><option value="other">Another role</option></select></div>
+              </div>
+              <div class="sl"><div class="top"><label for="heads">Colleagues in this role</label><output id="headsOut" for="heads"></output></div><input id="heads" type="range" min="50" max="5000" step="50" value="1000"></div>
             </div>
-            <p class="earn" id="earnLine"></p>
-            <div class="sls">
-              <div class="sl"><div class="top"><label for="heads">Colleagues in this grade</label><output id="headsOut" for="heads"></output></div><input id="heads" type="range" min="50" max="5000" step="50" value="1000"></div>
-              <div class="sl unset" id="sickRow"><div class="top"><label for="sick">Your sickness rate</label><output id="sickOut" for="sick">Set yours</output></div><input id="sick" type="range" min="0" max="15" step="0.1" value="0"></div>
-              <div class="sl unset" id="restrRow"><div class="top"><label for="restr">Your restrictions rate</label><output id="restrOut" for="restr">Set yours</output></div><input id="restr" type="range" min="0" max="12" step="0.1" value="0"></div>
-              <div class="sl"><div class="top"><label for="imp">Improvement you're aiming for</label><output id="impOut" for="imp"></output></div><input id="imp" type="range" min="0" max="3" step="0.25" value="1"></div>
+            <div class="grp">
+              <p class="gh">Today</p>
+              <div class="g2">
+                <div class="sl unset" id="sickRow"><div class="top"><label for="sick">Your sickness rate</label><output id="sickOut" for="sick">Set yours</output></div><input id="sick" type="range" min="0" max="15" step="0.1" value="0"></div>
+                <div class="sl unset" id="restrRow"><div class="top"><label for="restr">Your restrictions rate</label><output id="restrOut" for="restr">Set yours</output></div><input id="restr" type="range" min="0" max="12" step="0.1" value="0"></div>
+              </div>
             </div>
-            <p class="hint" id="impNote"></p>
+            <div class="grp">
+              <p class="gh">With Cielo</p>
+              <div class="g2">
+                <div class="sl"><div class="top"><label for="dSick">% points off sickness</label><output id="dSickOut" for="dSick"></output></div><input id="dSick" type="range" min="0" max="3" step="0.25" value="1"></div>
+                <div class="sl"><div class="top"><label for="dRestr">% points off restrictions</label><output id="dRestrOut" for="dRestr"></output></div><input id="dRestr" type="range" min="0" max="3" step="0.25" value="1"></div>
+              </div>
+              <p class="hint" id="impNote"></p>
+            </div>
+            <div hidden><input id="imp" type="range" min="0" max="3" step="0.25" value="1"><output id="impOut"></output></div>
           </div>
 
           <div class="pane" id="paneDetail" role="tabpanel" aria-labelledby="tabDetail" hidden>
-            <div class="f">
-              <label for="salary">Average annual earnings</label>
-              <div class="inp"><span>£</span><input id="salary" type="number" inputmode="numeric" min="0" step="100" value="74376" placeholder="Enter average earnings"></div>
-              <div class="seg" id="bench" role="group" aria-label="Benchmark earnings">
-                <button type="button" data-v="67374" aria-pressed="false">Lower quartile £67,374</button>
-                <button type="button" data-v="74376" aria-pressed="true">Median £74,376</button>
-                <button type="button" data-v="82880" aria-pressed="false">Upper quartile £82,880</button>
-              </div>
-              <small id="benchnote">Full-time train drivers, gross annual earnings. ONS ASHE 2026, provisional.</small>
-            </div>
-            <div class="g2">
+            <div class="grp box">
+              <p class="gh">Pay</p>
               <div class="f">
-                <label for="shifts">Rostered shifts a year</label>
-                <div class="seg" id="pattern" role="group" aria-label="Working pattern">
+                <label for="salary">Average annual earnings</label>
+                <div class="inp"><span>£</span><input id="salary" type="number" inputmode="numeric" min="0" step="100" value="74376" placeholder="Enter average earnings"></div>
+                <div class="seg" id="bench" role="group" aria-label="Benchmark earnings">
+                  <button type="button" data-v="67374" aria-pressed="false">Lower quartile £67,374</button>
+                  <button type="button" data-v="74376" aria-pressed="true">Median £74,376</button>
+                  <button type="button" data-v="82880" aria-pressed="false">Upper quartile £82,880</button>
+                </div>
+                <small id="benchnote">Full-time train drivers, gross annual earnings. ONS ASHE 2026, provisional.</small>
+              </div>
+            </div>
+            <div class="grp box">
+              <p class="gh">Shifts and cover</p>
+              <div class="row">
+                <span class="lab" id="shiftsLabel">Rostered shifts a year</span>
+                <div class="seg one" id="pattern" role="group" aria-labelledby="shiftsLabel">
                   <button type="button" data-v="185" aria-pressed="true">4-day week</button>
                   <button type="button" data-v="230" aria-pressed="false">5-day week</button>
                 </div>
-                <div class="inp"><input id="shifts" type="number" inputmode="numeric" min="1" step="1" value="185"></div>
               </div>
-              <div class="f">
+              <input id="shifts" type="hidden" value="185">
+              <div class="row">
                 <span class="lab" id="rdwLabel">Rest day working rate</span>
-                <div class="seg" id="rdw" role="group" aria-labelledby="rdwLabel">
+                <div class="seg one" id="rdw" role="group" aria-labelledby="rdwLabel">
                   <button type="button" data-v="1" aria-pressed="true">1×</button>
                   <button type="button" data-v="1.25" aria-pressed="false">1.25×</button>
                   <button type="button" data-v="1.5" aria-pressed="false">1.5×</button>
@@ -871,16 +994,9 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
                   <button type="button" data-v="2" aria-pressed="false">2×</button>
                 </div>
               </div>
+              <div class="sl"><div class="top"><label for="cover">Lost shifts covered by rest day working</label><output id="coverOut" for="cover"></output></div><input id="cover" type="range" min="0" max="100" step="5" value="50"></div>
             </div>
-            <div class="sl"><div class="top"><label for="cover">Lost shifts covered by rest day working</label><output id="coverOut" for="cover"></output></div><input id="cover" type="range" min="0" max="100" step="5" value="50"></div>
-            <div class="g2">
-              <div class="sl"><div class="top"><label for="dSick">% points off sickness</label><output id="dSickOut" for="dSick"></output></div><input id="dSick" type="range" min="0" max="3" step="0.25" value="1"></div>
-              <div class="sl"><div class="top"><label for="dRestr">% points off restrictions</label><output id="dRestrOut" for="dRestr"></output></div><input id="dRestr" type="range" min="0" max="3" step="0.25" value="1"></div>
-            </div>
-            <div class="g2">
-              <div class="sl"><div class="top"><label for="oncost">Employer on-costs</label><output id="oncostOut" for="oncost"></output></div><input id="oncost" type="range" min="0" max="40" step="1" value="0"><small>National Insurance and pension.</small></div>
-              <div class="f"><label for="uncov">Any additional costs per shift uncovered</label><div class="inp"><span>£</span><input id="uncov" type="number" inputmode="numeric" min="0" step="10" value="0"></div></div>
-            </div>
+            <div hidden><input id="oncost" type="range" min="0" max="40" step="1" value="0"><output id="oncostOut"></output><input id="uncov" type="number" value="0"></div>
             <button type="button" class="back" id="backBasic">Back to your figures</button>
           </div>
 
@@ -902,7 +1018,7 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
               <div><span>Finance</span><b id="sFin"></b><em>less paid out in cover each year</em></div>
               <div><span>Managing director</span><b id="sMd"></b><em>saved a year in total</em></div>
             </div>
-            <p class="cap2"><b>How it's worked out.</b> Day rate is earnings divided by rostered shifts. Lost shifts are the rate, times colleagues, times shifts. Sick pay is lost shifts at the day rate; cover is the covered share at the rest day working rate. Cielo is new, so the improvement is yours to set. One % point means, for example, 7% down to 6%. These are estimates, not a guarantee.</p>
+            <p class="how"><b>How it's worked out.</b> Day rate is earnings divided by rostered shifts. Lost shifts are the rate, times colleagues, times shifts. Sick pay is lost shifts at the day rate; cover is the covered share at the rest day working rate. Cielo is new, so the improvement is yours to set. One % point means, for example, 7% down to 6%. These are estimates, not a guarantee.</p>
           </div>
         </div>
 
@@ -911,6 +1027,7 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
           <p class="big num" id="gTotal">£0</p>
           <p class="note" id="gWait"></p>
           <div class="back2"><b id="gShifts"></b><span>shifts given back to the roster each year</span><em id="gFte"></em></div>
+          <p class="earn" id="earnLine"></p>
           <div hidden><b id="gCash"></b><b id="gTime"></b><div id="today"></div><b id="w1"></b><b id="w2"></b></div>
           <button type="button" id="sumBtn" hidden aria-hidden="true"></button>
           <form class="sumform" id="sumForm" novalidate>
@@ -974,7 +1091,7 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="fgrid">
-      <div class="rv"><p class="eyebrow">Questions</p><h2 class="h2">Questions operators ask</h2><p class="lead" style="margin-top:16px">Anything else, ask us on your 20-minute demo.</p></div>
+      <div class="rv"><p class="eyebrow">Questions</p><h2 class="h2">Questions operators ask</h2></div>
       <div class="qas rv">
         <details class="qa"><summary>How long does it take to set up?<i aria-hidden="true"></i></summary><p>Within one period, around a month.</p></details>
         <details class="qa"><summary>Does it connect to our rostering system?<i aria-hidden="true"></i></summary><p>Yes, through an agreed direct connection or a controlled import of your base roster.</p></details>
@@ -993,7 +1110,7 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
     <div class="cblock spotlit rv" data-dots="ink">
       <div class="txt">
         <p class="eyebrow" style="color:var(--navy)">Book a 20-minute demo</p>
-        <h2>See Cielo for yourself in 20 minutes.</h2>
+        <h2>See Cielo for yourself.</h2>
         <p>Pick a time that suits you and leave your email. We'll confirm it, or suggest another if that one's taken.</p>
         <ul>
           <li><span class="tick" aria-hidden="true"></span>The full product walkthrough</li>
@@ -1081,7 +1198,7 @@ function cieloCost(p){
   var pts = function(v){return (+v).toFixed(2).replace(/\.?0+$/,'') + (+v === 1 ? ' % point' : ' % points')};
   var rdw = 1, summary = '', lastRole = 'drivers', touched = {sick:false, restr:false};
   var BENCH = 'Full-time train drivers, gross annual earnings. ONS ASHE 2026, provisional.';
-  var NOBENCH = 'We don’t hold a benchmark for this grade yet. Enter your own average earnings.';
+  var NOBENCH = 'We don’t hold a benchmark for this role yet. Enter your own average earnings.';
   var dots = $('dots'); for(var i = 0; i < 100; i++) dots.appendChild(document.createElement('i'));
 
   function press(id, match){ [].forEach.call($(id).querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', match(x) ? 'true' : 'false'); }); }
@@ -1130,7 +1247,7 @@ function cieloCost(p){
     $('sickOut').textContent = sickV === null ? 'Set yours' : pct(sickV);
     $('restrOut').textContent = restrV === null ? 'Set yours' : pct(restrV);
     $('impOut').textContent = dS === dR ? pts(dS) + ' off each' : 'Custom';
-    $('impNote').textContent = 'Off both sickness and restrictions. You can split them under “Adjust the detail”.';
+    $('impNote').textContent = 'Set your rates above to see where they would move to.';
     $('dSickOut').textContent = pts(dS); $('dRestrOut').textContent = pts(dR);
     $('coverOut').textContent = $('cover').value + '%'; $('oncostOut').textContent = $('oncost').value + '%';
     [].forEach.call(document.querySelectorAll('input[type=range]'), function(r){ r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); });
@@ -1142,12 +1259,12 @@ function cieloCost(p){
     var cash = G.coverSick + G.coverRestr + G.uncovered, time = G.sickPay, gain = G.total, back = G.sickShifts + G.restrShifts;
 
     tween('gTotal', gain, function(v){ return gbp(v); });
-    $('gWait').textContent = base ? '' : 'Add average earnings for this grade under “Adjust the detail” to see your saving.';
+    $('gWait').textContent = base ? '' : 'Add average earnings for this role under “Adjust the detail” to see your saving.';
     $('gCash').textContent = short(cash); $('gTime').textContent = short(time); $('gShifts').textContent = n(back);
     $('gFte').textContent = 'About the work of ' + n(back / p.shifts) + ' full-time colleagues';
     $('w1').textContent = short(one); $('w2').textContent = short(oneR);
     var bm = $('role').value === 'drivers' && $('salary').value === '74376' ? ' (ONS median for train drivers)' : '';
-    $('earnLine').innerHTML = (salary > 0 ? 'Working on average earnings of <b>' + gbp(salary) + '</b> a year' + bm : 'Add the average earnings for this grade') + ', ' + n(p.shifts) + ' shifts a year, ' + Math.round(p.cover * 100) + '% of lost shifts covered at ' + rdw + '×. <button type="button">Change</button>';
+    $('earnLine').innerHTML = (salary > 0 ? 'The figures above are based on average earnings of <b>' + gbp(salary) + '</b> a year' + bm : 'Add the average earnings for this role') + ', <b>' + n(p.shifts) + '</b> rostered shifts a year, and <b>' + Math.round(p.cover * 100) + '%</b> of lost shifts covered by rest day working at <b>' + rdw + '×</b>. <button type="button">Change</button>';
 
     var t = $('today');
     if(live){
@@ -1462,6 +1579,29 @@ function cieloCost(p){
   }
   inner.style.transition = 'opacity .3s ease';
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+  var hj=document.getElementById('hj'); if(!hj) return;
+  var st=[].slice.call(hj.querySelectorAll('.hjs')), RED=window.matchMedia('(prefers-reduced-motion: reduce)').matches, t0=null, from=0, to=1, DUR=5200, dur=5200, started=false, cur=0, tok=0;
+  function set(p){ cur=p; hj.style.setProperty('--hp',p.toFixed(4)); var at=Math.round(p*4); st.forEach(function(s,i){ s.classList.toggle('on', i<=at); s.classList.toggle('past', i<at); s.classList.toggle('cur', i===at); }); }
+  function step(ts,my){
+    if(my!==tok) return;
+    if(t0===null) t0=ts;
+    var k=Math.min(1,(ts-t0)/(dur||1)), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    set(from+(to-from)*e);
+    if(k<1) requestAnimationFrame(function(t){ step(t,my); }); else { hj.classList.add('done'); }
+  }
+  function play(a,b,fast){ dur=fast?Math.min(1400,Math.abs(b-a)*4*600):DUR*Math.abs(b-a); if(Math.abs(b-a)<.001){ set(b); return; } var my=++tok; from=a; to=b; t0=null; hj.classList.add('run'); hj.classList.remove('done'); if(RED){ dur=1; } requestAnimationFrame(function(t){ step(t,my); }); }
+  
+  set(0);
+  var hv=null;
+  st.forEach(function(s,i){
+    function go(){ started=true; if(Math.abs(cur-i/4)>.001) play(cur,i/4,true); }
+    s.querySelector('.hjdot').addEventListener('click',go);
+    s.addEventListener('mouseenter',function(){ clearTimeout(hv); hv=setTimeout(go,60); });
+  });
 })();
 </script>
 </body>
