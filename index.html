@@ -746,9 +746,11 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
 .hero .hcta:hover{background:#0B1648}
 
 /* hero headline bigger */
-.hero .wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important}
-.hero h1{font-size:clamp(54px,7.3vw,124px)!important;line-height:.86}
+@media (min-width:901px){.hero .wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important}}
+.hero h1{font-size:clamp(40px,calc(min(1280px,100vw - 48px)*.081 - 4px),102px)!important;line-height:.86}
+@media (max-width:900px){.hero h1{font-size:clamp(36px,calc((100vw - 48px)/6.9),76px)!important}}
 .shot{margin-left:24px!important}
+@media (min-width:901px){.shot{max-width:none!important;width:calc(100% - 24px + clamp(120px,(100vw - 1100px)*.6,300px));margin-top:70px!important}}
 /* how it works, smaller */
 .bento{max-width:min(860px,80%);margin-left:auto;margin-right:auto;gap:20px}
 #why .wrap>.rv:first-child{max-width:min(860px,80%);margin-left:auto;margin-right:auto}
@@ -758,7 +760,7 @@ html.js .vst.r:not(.on) .vcard{transform:translateX(-18px)}
 .bx p{font-size:14px;line-height:1.55;padding:0 14px}
 .bento .bx:nth-child(-n+3) p{min-height:4.65em}
 .bento .bx:nth-child(n+4) p{min-height:4.65em}
-.bento{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (min-width:901px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .bx .viz>*{transform:scale(.8);flex:none}
 .bx .viz *{white-space:nowrap}
 .bx .viz{overflow:hidden}
@@ -819,6 +821,22 @@ html.js .hjs:not(.on) .hjname{opacity:.45}
 .qa summary i{width:26px;height:26px}
 .qa summary i::before,.qa summary i::after{left:7px;right:7px;top:12px}
 .qa p{padding:0 2px 16px;font-size:15.5px}
+
+/* responsive fixes */
+@media (max-width:900px){
+  .bento,#why .wrap>.rv:first-child{max-width:none}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html.js .hj .hjs .hjno,html.js .hj .hjs .hjyes{opacity:1!important;transform:none!important}
+  html.js .hjs .hjname{opacity:1!important}
+  .hjs .hjdot{border-color:var(--blue);background:var(--blue)}
+  .hjline>b{height:100%!important}
+  .hj .hjlight{display:none}
+}
+@media (max-width:600px){
+  .bento{grid-template-columns:minmax(0,1fr)!important}
+  .bento .bx p{min-height:0!important}
+}
+@media (min-width:901px){.hero{padding-bottom:clamp(0px,(100vw - 1280px)*.25,110px)}}
 </style>
 </head>
 <body>
