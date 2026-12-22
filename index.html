@@ -1025,8 +1025,9 @@ html.js .hjs:not(.on) .hjname{opacity:.45}
               <dl class="legend">
                 <div><dt><i style="background:var(--ink)"></i>Sick pay for shifts not worked</dt><dd id="l1"></dd></div>
                 <div><dt><i style="background:var(--slate)"></i>Rest day working to cover sickness</dt><dd id="l2"></dd></div>
-                <div><dt><i style="background:var(--orange)"></i>Rest day working to cover restrictions</dt><dd id="l3"></dd></div>
-                <div id="l4row"><dt><i style="background:var(--line)"></i>Additional costs of shifts uncovered</dt><dd id="l4"></dd></div>
+                <div><dt><i style="background:var(--orange)"></i>Pay for shifts lost to restrictions</dt><dd id="l3"></dd></div>
+                <div><dt><i style="background:#C3C9E0"></i>Rest day working to cover restrictions</dt><dd id="l4"></dd></div>
+                <div id="l5row"><dt><i style="background:var(--line)"></i>Additional costs of shifts uncovered</dt><dd id="l5"></dd></div>
               </dl>
             </div>
             <p class="cap2" id="bdWait">Set your sickness and restrictions rates to see today's breakdown.</p>
@@ -1036,7 +1037,7 @@ html.js .hjs:not(.on) .hjname{opacity:.45}
               <div><span>Finance</span><b id="sFin"></b><em>less paid out in cover each year</em></div>
               <div><span>Managing director</span><b id="sMd"></b><em>saved a year in total</em></div>
             </div>
-            <p class="how"><b>How it's worked out.</b> Day rate is earnings divided by rostered shifts. Lost shifts are the rate, times colleagues, times shifts. Sick pay is lost shifts at the day rate; cover is the covered share at the rest day working rate. Cielo is new, so the improvement is yours to set. One % point means, for example, 7% down to 6%. These are estimates, not a guarantee.</p>
+            <p class="how"><b>How it's worked out.</b> Day rate is earnings divided by rostered shifts. Lost shifts are the rate, times colleagues, times shifts. Sickness and restrictions are costed the same way, because either way the shift isn't worked: pay is lost shifts at the day rate, and cover is the covered share at the rest day working rate. Cielo is new, so the improvement is yours to set. One % point means, for example, 7% down to 6%. These are estimates, not a guarantee.</p>
           </div>
         </div>
 
@@ -1183,10 +1184,11 @@ function cieloCost(p){
   var sickShifts = p.heads * p.shifts * p.sick;
   var restrShifts = p.heads * p.shifts * p.restr;
   var sickPay = sickShifts * day;
+  var restrPay = restrShifts * day; /* a restricted shift costs the same as a sick one: paid, but not worked in role */
   var coverSick = sickShifts * p.cover * day * p.rdw;
   var coverRestr = restrShifts * p.cover * day * p.rdw;
   var uncovered = (sickShifts + restrShifts) * (1 - p.cover) * p.uncov;
-  return {day:day, sickShifts:sickShifts, restrShifts:restrShifts, sickPay:sickPay, coverSick:coverSick, coverRestr:coverRestr, uncovered:uncovered, total:sickPay + coverSick + coverRestr + uncovered};
+  return {day:day, sickShifts:sickShifts, restrShifts:restrShifts, sickPay:sickPay, restrPay:restrPay, coverSick:coverSick, coverRestr:coverRestr, uncovered:uncovered, total:sickPay + restrPay + coverSick + coverRestr + uncovered};
 }
 (function(){
   var $ = function(id){return document.getElementById(id)};
@@ -1255,7 +1257,7 @@ function cieloCost(p){
     var G = cieloCost(Object.assign({}, p, {sick:ds / 100, restr:dr / 100}));
     var one = cieloCost(Object.assign({}, p, {sick:.01, restr:0})).total;
     var oneR = cieloCost(Object.assign({}, p, {sick:0, restr:.01})).total;
-    var cash = G.coverSick + G.coverRestr + G.uncovered, time = G.sickPay, gain = G.total, back = G.sickShifts + G.restrShifts;
+    var cash = G.coverSick + G.coverRestr + G.uncovered, time = G.sickPay + G.restrPay, gain = G.total, back = G.sickShifts + G.restrShifts;
 
     tween('gTotal', gain, function(v){ return gbp(v); });
     $('gWait').textContent = base ? '' : 'Add average earnings for this role under “Adjust the detail” to see your saving.';
@@ -1281,8 +1283,8 @@ function cieloCost(p){
       sD = Math.min(Math.round(sickV), 100); rD = Math.min(Math.round(restrV), 100 - sD);
       gS = Math.min(Math.round(ds), sD); gR = Math.min(Math.round(dr), rD);
       $('dotcap').textContent = 'Out of every 100 rostered shifts: ' + sD + ' lost to sickness, ' + rD + ' on restrictions' + (gS + gR > 0 ? ', and ' + (gS + gR) + ' given back with Cielo (blue).' : '.');
-      [A.sickPay, A.coverSick, A.coverRestr, A.uncovered].forEach(function(v, i){ $('l' + (i + 1)).textContent = gbp(v); });
-      $('l4row').style.display = A.uncovered > 0 ? '' : 'none';
+      [A.sickPay, A.coverSick, A.restrPay, A.coverRestr, A.uncovered].forEach(function(v, i){ $('l' + (i + 1)).textContent = gbp(v); });
+      $('l5row').style.display = A.uncovered > 0 ? '' : 'none';
     }
     [].forEach.call(dots.children, function(d, i){
       var c = '';
@@ -1310,6 +1312,7 @@ function cieloCost(p){
         'Annual cost: ' + gbp(A.total),
         '  Sick pay for shifts not worked: ' + gbp(A.sickPay),
         '  Rest day working to cover sickness: ' + gbp(A.coverSick),
+        '  Pay for shifts lost to restrictions: ' + gbp(A.restrPay),
         '  Rest day working to cover restrictions: ' + gbp(A.coverRestr) + (A.uncovered > 0 ? '\n  Shifts not covered: ' + gbp(A.uncovered) : ''),
         '', 'WITH CIELO', 'Sickness ' + pct(sickV - ds) + ', restrictions ' + pct(restrV - dr), 'Annual cost: ' + gbp(A.total - G.total));
     } else {
@@ -1317,7 +1320,7 @@ function cieloCost(p){
     }
     L.push('Saving with Cielo: ' + gbp(gain) + ' a year',
       '  Cash saved on cover: ' + gbp(cash),
-      '  Sick pay now paying for worked shifts: ' + gbp(time),
+      '  Pay now going to worked shifts: ' + gbp(time),
       '  Shifts given back to the roster: ' + n(back),
       '',
       'Each % point off sickness: ' + gbp(one) + ' a year. Each % point off restrictions: ' + gbp(oneR) + ' a year.',
